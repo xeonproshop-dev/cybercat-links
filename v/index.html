@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Viber · CyberCat</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #111; color: #eee; display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; text-align: center; }
+  a.btn { display: inline-block; background: #7360f2; color: #fff; padding: 14px 28px; border-radius: 12px; text-decoration: none; font-size: 18px; margin-top: 16px; }
+  p { color: #aaa; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Відкриваємо Viber…</h1>
+  <a class="btn" id="go" href="#">Відкрити чат у Viber</a>
+  <p id="msg"></p>
+</main>
+<script>
+// Службова сторінка для менеджерів CyberCat (бот замовлень, 11.12.2026).
+// Номер — лише після «#»: браузер не надсилає цю частину на сервер. Без аналітики.
+(function () {
+  var d = decodeURIComponent(location.hash.slice(1)).replace(/\D/g, '');
+  if (d.length === 10 && d[0] === '0') d = '38' + d;
+  else if (d.length === 9) d = '380' + d;
+  var msg = document.getElementById('msg'), go = document.getElementById('go');
+  if (!/^380\d{9}$/.test(d)) { go.style.display = 'none'; msg.textContent = 'Немає номера в посиланні.'; return; }
+  var url = 'viber://chat?number=%2B' + d;
+  go.href = url;
+  msg.textContent = 'Якщо Viber не відкрився — натисніть кнопку.';
+  location.href = url;
+})();
+</script>
+</body>
+</html>
